@@ -9,8 +9,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Serif+Display&display=swap">
 <style>
   :root{
-    --bg:#f6f4ef; --card:#fff; --ink:#1b1b1f; --muted:#6b6b73; --line:#e4e1d8;
-    --accent:#1f4d3a; --accent-soft:#e6efe9; --warn:#a4361f; --warn-soft:#fbeae5;
+    /* Brand tokens from Uno's site (repo root index.html) */
+    --bg:#FAFAF8; --card:#FFFFFF; --ink:#151515; --muted:#666666; --line:#EAEAE5;
+    --accent:#5579ED; --accent-ink:#3E5FD0; --accent-soft:#EEF2FE; --soft:#F0F1ED;
+    --warn:#a4361f; --warn-soft:#fbeae5;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "DM Sans",system-ui,sans-serif}
@@ -24,24 +26,24 @@
   .stack{display:flex;flex-direction:column;gap:16px}
   label{display:block;font-weight:500;font-size:13.5px;margin-bottom:5px}
   label small{font-weight:400;color:var(--muted)}
-  input,textarea,select{width:100%;font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fcfbf8;color:var(--ink)}
+  input,textarea,select{width:100%;font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--soft);color:var(--ink)}
   input:focus,textarea:focus,select:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
   textarea{resize:vertical;min-height:70px}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .field{margin-bottom:12px}
   .field.missing input,.field.missing textarea{border-color:var(--warn);background:var(--warn-soft)}
   .angles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .angle{border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:#fcfbf8}
+  .angle{border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:var(--soft)}
   .angle input{display:none}
   .angle b{display:block;font-size:14px}
   .angle span{font-size:12.5px;color:var(--muted)}
   .angle.on{border-color:var(--accent);background:var(--accent-soft)}
   .hooks{display:flex;flex-direction:column;gap:6px}
-  .hooks label{font-weight:400;display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:9px;padding:8px 10px;cursor:pointer;margin:0;background:#fcfbf8}
+  .hooks label{font-weight:400;display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:9px;padding:8px 10px;cursor:pointer;margin:0;background:var(--soft)}
   .hooks label.on{border-color:var(--accent);background:var(--accent-soft)}
   .hooks input{width:auto;margin-top:4px}
   .chips{display:flex;flex-wrap:wrap;gap:6px}
-  .chip{border:1px solid var(--line);border-radius:99px;padding:4px 11px;font-size:13px;cursor:pointer;background:#fcfbf8;user-select:none}
+  .chip{border:1px solid var(--line);border-radius:99px;padding:4px 11px;font-size:13px;cursor:pointer;background:var(--soft);user-select:none}
   .chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
   .out-subject{font-weight:600}
   #body,#fu{min-height:300px;font:14.5px/1.6 "DM Sans",system-ui,sans-serif;background:#fff}
@@ -53,7 +55,7 @@
   .meta{font-size:12.5px;color:var(--muted);margin-left:auto}
   .alert{border-radius:10px;padding:10px 12px;font-size:13.5px;margin-bottom:12px}
   .alert.warn{background:var(--warn-soft);color:var(--warn)}
-  .alert.ok{background:var(--accent-soft);color:var(--accent)}
+  .alert.ok{background:var(--accent-soft);color:var(--accent-ink)}
   .note{font-size:12.5px;color:var(--muted);margin-top:6px}
   .hidden{display:none}
   .sticky{position:sticky;top:16px}

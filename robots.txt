@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+# Internal working tools, not public pages
+Disallow: /brief/
+Disallow: /emailer/
+Disallow: /brand/deck-source/
+
+Sitemap: https://unowrites.vercel.app/sitemap.xml

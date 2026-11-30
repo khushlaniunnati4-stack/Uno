@@ -83,7 +83,8 @@
     <section class="card">
       <h2>2 · Angle</h2>
       <div class="angles" id="angles">
-        <label class="angle on"><input type="radio" name="angle" value="funding" checked><b>Just raised</b><span>New round, new pressure to stand out</span></label>
+        <label class="angle on"><input type="radio" name="angle" value="snapshot" checked><b>AI Visibility Snapshot</b><span>Lead with what you found when you ran their buyers' questions</span></label>
+        <label class="angle"><input type="radio" name="angle" value="funding"><b>Just raised</b><span>New round, new pressure to stand out</span></label>
         <label class="angle"><input type="radio" name="angle" value="ai"><b>AI visibility gap</b><span>Missing from ChatGPT's answer</span></label>
         <label class="angle"><input type="radio" name="angle" value="hiring"><b>Hiring a writer</b><span>Their job post asks for the wrong thing</span></label>
         <label class="angle"><input type="radio" name="angle" value="content"><b>Content observation</b><span>Something specific you saw on their blog</span></label>
@@ -93,7 +94,15 @@
     <section class="card">
       <h2>3 · The facts the hook rests on</h2>
 
-      <div class="angle-fields" data-angle="funding">
+      <div class="angle-fields" data-angle="snapshot">
+        <div class="row">
+          <div class="field" data-key="snapStat"><label>How often they showed up <small>(e.g. 2 of 20)</small></label><input id="snapStat" placeholder="2 of 20"></div>
+          <div class="field" data-key="snapCited"><label>Who got cited instead</label><input id="snapCited" placeholder="Fountain and Paradox"></div>
+        </div>
+        <div class="field" data-key="snapQuery"><label>One real question you ran <small>(for the second hook)</small></label><input id="snapQuery" placeholder="best software for frontline onboarding"></div>
+      </div>
+
+      <div class="angle-fields hidden" data-angle="funding">
         <div class="row">
           <div class="field" data-key="round"><label>Round</label><input id="round" placeholder="$15M Series A"></div>
           <div class="field" data-key="useOfFunds"><label>What it buys them</label><input id="useOfFunds" placeholder="a US and Europe push"></div>
@@ -131,6 +140,7 @@
       <h2>5 · Proof and ask</h2>
       <label>Past clients to name <small>(pick 2–4, closest to their space first)</small></label>
       <div class="chips" id="clients"></div>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:14px;font-weight:400"><input type="checkbox" id="virima" checked style="width:auto"> Mention the Virima AI Overview result as proof</label>
       <div class="field" style="margin-top:14px" data-key="cta"><label>Ask</label><input id="cta"></div>
       <div class="field" data-key="link"><label>Link under your name</label>
         <select id="link">
@@ -190,6 +200,14 @@ const v = id => ($(id)?.value || "").trim();
 
 // Hook options per angle. Each returns text or null when a required field is empty.
 const HOOKS = {
+  snapshot: [
+    {id:"s1", label:"The scorecard",
+     needs:["category","company","snapStat","snapCited"],
+     text:()=>`I ran 20 questions your buyers ask about ${v("category")} through ChatGPT, Perplexity and Google. ${v("company")} showed up in ${v("snapStat")}. ${v("snapCited")} showed up in most of the rest.`},
+    {id:"s2", label:"One question, one answer",
+     needs:["snapQuery","snapCited","company"],
+     text:()=>`Ask ChatGPT "${v("snapQuery")}" and it names ${v("snapCited")}. Not ${v("company")}.`},
+  ],
   funding: [
     {id:"f1", label:"Buys a push, invites the noise",
      needs:["round","company","useOfFunds","buzz"],
@@ -220,7 +238,7 @@ const HOOKS = {
      text:()=>v("observation").replace(/\s*$/,"").replace(/([^.!?])$/,"$1.")},
   ],
 };
-let hookChoice = {funding:"f1", ai:"a1", hiring:"h1", content:"c1"};
+let hookChoice = {snapshot:"s1", funding:"f1", ai:"a1", hiring:"h1", content:"c1"};
 
 const angle = () => document.querySelector('input[name="angle"]:checked').value;
 
@@ -240,6 +258,7 @@ function requiredKeys(){
 function buildSubject(){
   const c = v("company") || "[company]";
   switch(angle()){
+    case "snapshot": return `Who ChatGPT recommends for ${v("category") || "your category"}`;
     case "funding": return `${c} after the ${v("round").replace(/^\$[\d.,]+[MBK]?\s*/i,"") || "raise"}`;
     case "ai": return `${c} is missing from ChatGPT's answer`;
     case "hiring": return `Your ${v("role") || "content"} opening`;
@@ -260,12 +279,14 @@ function buildBody(){
   if(a==="funding" && hookChoice.funding==="f1") thesis = `Your real edge isn't the category label. It's ${v("edge")}.`;
   thesis += buyer ? ` That's the story ${buyer} buys, and generic "${v("category") || "category"}" content buries it.`
                   : ` Generic content in this category buries it.`;
+  if(a==="snapshot") thesis = `It isn't a volume problem. AI answers cite pages that say something specific, and ${company}'s edge (${v("edge")}) isn't written anywhere they can lift it.`;
   if(a==="ai") thesis = `AI answers cite whoever has something specific to say. ${company}'s is ${v("edge")}, and right now there's nothing published that makes it citable.`;
   lines.push(thesis);
 
   // Proof
   const cl = clientsLine();
-  lines.push(`I'm Uno, a B2B SaaS content engineer.${cl ? ` I've built content for ${cl}.` : ""} I find what makes a company different, not louder, and build the content system around it: original research, founder POV, customer stories, and pages built to get cited in AI answers.`);
+  const virima = $("virima").checked ? ` My work for Virima now shows up in Google's AI Overview for "CMDB software", next to ServiceNow.` : "";
+  lines.push(`I'm Uno, a B2B SaaS content engineer.${virima}${cl ? ` I've built content for ${cl}.` : ""} I find what makes a company different, not louder, and build the content system around it: original research, founder POV, customer stories, and pages built to get cited in AI answers.`);
 
   // Ask
   lines.push(v("cta"));
@@ -355,12 +376,18 @@ function update(){
   $("fu").value = buildFollowUp();
 }
 
-// defaults
-$("cta").value = "Open to 15 minutes? I'll bring three content plays I'd run first.";
+// defaults: the ask follows the angle until you edit it
+const CTA = {
+  snapshot: "I recorded a 5-minute walkthrough of who gets cited and why. Want me to send it over?",
+  other: "Open to 15 minutes? I'll bring three content plays I'd run first."
+};
+const setCta = () => { if(!$("cta").dataset.touched) $("cta").value = angle()==="snapshot" ? CTA.snapshot : CTA.other; };
+setCta();
+document.querySelectorAll('input[name="angle"]').forEach(r=>r.addEventListener("change", setCta));
 
 document.querySelectorAll("input,textarea,select").forEach(el=>{
   if(["body","fu","subject"].includes(el.id)) return;
-  el.addEventListener("input", ()=>{ if(el.id==="fuPoint") el.dataset.touched="1"; else bodyEdited=false; update(); });
+  el.addEventListener("input", ()=>{ if(el.id==="fuPoint" || el.id==="cta") el.dataset.touched="1"; if(el.id!=="fuPoint") bodyEdited=false; update(); });
   el.addEventListener("change", ()=>{ bodyEdited=false; update(); });
 });
 $("body").addEventListener("input", ()=>{ bodyEdited=true; update(); });

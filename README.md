@@ -11,7 +11,8 @@ index.html              Homepage (markup and CSS)
 assets/
   js/site.js            Interactions: Lenis, reveals, icons, tabs, FAQ, form
   js/lenis.min.js       Lenis 1.1.13 (vendored)
-  hero.webp / hero-sm.webp / hero.jpg, unnati-portrait.webp,
+  img/                  Photos: hero, chair and folded-arms cutouts (transparent WebP),
+                        desk, about, window, avatar (each with a mobile size)
   ai-overview-proof.webp, og.jpg
 favicon.svg, favicon-32.png, apple-touch-icon.png
 robots.txt, sitemap.xml

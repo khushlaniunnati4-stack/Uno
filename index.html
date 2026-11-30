@@ -20,7 +20,7 @@
 <meta property="og:image" content="https://unowrites.vercel.app/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Unnati Khushlani at her desk with a laptop">
+<meta property="og:image:alt" content="Unnati Khushlani, content engineer, working at her desk with a laptop">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Unnati Khushlani · Get cited, not just ranked.">
@@ -29,8 +29,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Serif+Display:ital@0;1&display=swap">
-<link rel="preload" as="image" href="assets/hero.webp" media="(min-width: 900px)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/hero-sm.webp" media="(max-width: 899px)">
+<link rel="preload" as="image" href="assets/img/hero-cutout.webp" media="(min-width: 900px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/hero-cutout-640.webp" media="(max-width: 899px)">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -48,7 +48,7 @@
       "@id": "https://unowrites.vercel.app/#unnati",
       "name": "Unnati Khushlani",
       "url": "https://unowrites.vercel.app/",
-      "image": "https://unowrites.vercel.app/assets/unnati-portrait.webp",
+      "image": "https://unowrites.vercel.app/assets/img/about.webp",
       "jobTitle": "Content Engineer, IT, Operations & Security",
       "description": "Content engineer and B2B SaaS content strategist with 6+ years in B2B content. Builds SEO and GEO content systems for IT, operations and cybersecurity software companies.",
       "email": "mailto:khushlaniunnati4@gmail.com",
@@ -195,27 +195,71 @@ section{position:relative}
 .js .split .w > span{transition:transform 1.1s var(--out);transition-delay:calc(var(--i) * 42ms)}
 
 /* hero */
-.hero{position:relative;min-height:min(94vh,900px);display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero-media{position:absolute;inset:0;z-index:0;overflow:hidden;margin:0}
-.hero-media img{width:100%;height:100%;object-fit:cover;object-position:78% 40%;transform:scale(1.06);will-change:transform;filter:contrast(1.03) saturate(1.04) brightness(1.01)}
-.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(250,250,248,.96) 30%,rgba(250,250,248,.6) 47%,rgba(250,250,248,0) 62%),radial-gradient(120% 90% at 80% 40%,transparent 55%,rgba(250,250,248,.35) 100%)}
-.hero .wrap{position:relative;z-index:1;width:100%;padding-top:72px;padding-bottom:72px}
-.hero-copy{max-width:640px;will-change:transform,opacity}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(70% 60% at 78% 55%,#F3F1EC 0%,var(--bg) 70%)}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:24px;align-items:stretch;min-height:min(92vh,880px)}
+.hero-copy{align-self:center;padding:64px 0 88px;max-width:640px;will-change:transform,opacity}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);background:rgba(255,255,255,.85);border:1px solid var(--line);padding:8px 14px 8px 11px;border-radius:999px;margin:0 0 30px}
-.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(85,121,237,.4);animation:pulse 2.6s ease-out infinite}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2.6s ease-out infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(85,121,237,.45)}70%,100%{box-shadow:0 0 0 8px rgba(85,121,237,0)}}
-.hero h1{font-size:clamp(54px,8vw,112px);line-height:.94;letter-spacing:-.06em;margin-bottom:30px}
-.hero h1 .em{display:inline;color:var(--ink-2)}
+.hero h1{font-size:clamp(52px,6.8vw,100px);line-height:.94;letter-spacing:-.06em;margin-bottom:30px}
+.hero h1 .em{color:var(--ink-2)}
 .hero .lead{color:var(--ink-2);margin:0 0 14px;max-width:46ch}
 .hero .sub{margin:0 0 36px;font-size:15px;color:var(--muted);max-width:46ch}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
 .js .fade-up{opacity:0;transform:translate3d(0,16px,0);transition:opacity 1s var(--out),transform 1s var(--out);transition-delay:var(--d,0ms)}
 .js .loaded .fade-up{opacity:1;transform:none}
-.cite{display:flex;gap:14px;align-items:center;max-width:480px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.03),0 16px 36px -22px rgba(21,21,21,.22);transition:border-color .3s,transform .5s var(--out)}
-.cite:hover{border-color:var(--line-2);transform:translateY(-2px)}
-.cite .ico{width:38px;height:38px}
-.cite p{margin:0;font-size:13.5px;line-height:1.45;color:var(--muted)}
-.cite strong{display:block;color:var(--ink);font-weight:500;font-size:14.5px}
+.hero-art{position:relative;min-height:560px;margin-top:24px}
+.arch{position:absolute;left:10%;right:2%;bottom:0;height:74%;border-radius:999px 999px 0 0;background:linear-gradient(180deg,#ECE7DE 0%,#DFD8CB 100%);overflow:hidden;will-change:transform}
+.arch::after{content:"";position:absolute;inset:16px 16px 0;border:1px solid rgba(85,121,237,.22);border-bottom:0;border-radius:999px 999px 0 0}
+.arch-word{position:absolute;left:50%;top:14%;transform:translateX(-50%);font-family:var(--serif);font-style:italic;font-size:clamp(90px,11vw,170px);line-height:1;color:rgba(255,255,255,.7);letter-spacing:-.02em;white-space:nowrap;user-select:none}
+.cutout-wrap{--cx:-44%;position:absolute;left:50%;bottom:0;height:92%;width:auto;transform:translateX(var(--cx));will-change:transform;display:block}
+.cutout{height:100%;width:auto;max-width:none;filter:drop-shadow(0 24px 34px rgba(60,45,30,.16))}
+.js .hero-art .arch{opacity:0;transform:translate3d(0,40px,0) scale(.97);transition:opacity 1.2s var(--out) .15s,transform 1.4s var(--out) .15s}
+.js .hero-art .cutout{opacity:0;transform:translate3d(0,30px,0);transition:opacity 1.2s var(--out) .35s,transform 1.4s var(--out) .35s}
+.js .loaded .hero-art .arch,.js .loaded .hero-art .cutout{opacity:1;transform:none}
+.chip-f{position:absolute;z-index:2;will-change:transform}
+.chip-in{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.9);border-radius:16px;padding:12px 16px;font-size:13px;line-height:1.35;color:var(--muted);box-shadow:0 1px 2px rgba(0,0,0,.04),0 18px 40px -18px rgba(40,30,20,.28);animation:bob 6s ease-in-out infinite;animation-delay:var(--bd,0s)}
+.chip-in b{display:block;color:var(--ink);font-weight:500;font-size:14px}
+.chip-in strong{font-size:30px;font-weight:500;letter-spacing:-.05em;color:var(--ink);line-height:1}
+.chip-in strong sup{font-size:.5em;color:var(--accent);vertical-align:top;position:relative;top:.2em}
+.chip-in .ico{width:36px;height:36px}
+@keyframes bob{50%{transform:translate3d(0,-6px,0)}}
+.c1{left:-4%;top:34%}
+.c2{right:-1%;top:48%;--bd:-2s}
+.c2 .chip-in{--bd:-2s}
+.c3{left:4%;bottom:9%}
+.c3 .chip-in{--bd:-4s}
+.js .chip-f > .chip-in{opacity:0}
+.js .loaded .chip-f > .chip-in{opacity:1;transition:opacity .9s var(--out)}
+.js .loaded .c1 > .chip-in{transition-delay:.8s}.js .loaded .c2 > .chip-in{transition-delay:1s}.js .loaded .c3 > .chip-in{transition-delay:1.2s}
+a.chip-f:hover .chip-in{border-color:var(--line-2)}
+
+/* desk band */
+.band-photo{padding:clamp(56px,8vw,112px) 0}
+.wide{position:relative;margin:0;border-radius:28px;overflow:hidden;aspect-ratio:16/8.2;background:#eee}
+.wide img{width:100%;height:116%;object-fit:cover;object-position:60% 50%;margin-top:-8%;will-change:transform}
+.js .wide{clip-path:inset(6% 4% 6% 4% round 28px);transition:clip-path 1.5s var(--out)}
+.js .wide.in{clip-path:inset(0 0 0 0 round 28px)}
+.wide-cap{position:absolute;left:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,40px);max-width:400px;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:18px;padding:20px 22px}
+.wide-cap span{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.wide-cap p{margin:0;font-size:17px;line-height:1.45;color:var(--ink);letter-spacing:-.01em}
+
+/* photos elsewhere */
+.side-photo{margin:40px 0 0;border-radius:22px;overflow:hidden;aspect-ratio:4/5;max-width:340px;background:#ddd}
+.side-photo picture,.wide picture{display:block;height:100%}
+.side-photo img{width:100%;height:114%;object-fit:cover;margin-top:-7%;will-change:transform}
+.js .side-photo{clip-path:inset(10% 8% 10% 8% round 22px);transition:clip-path 1.4s var(--out)}
+.js .side-photo.in{clip-path:inset(0 0 0 0 round 22px)}
+.note{display:flex;gap:14px;align-items:center;margin-top:28px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--bg);max-width:460px}
+.note img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
+.note p{margin:0;font-size:14.5px;line-height:1.45;color:var(--muted)}
+.note b{color:var(--ink);font-weight:500}
+.request{position:relative;overflow:hidden}
+.req-cutout{display:block;width:min(330px,72%);margin:48px 0 calc(-1 * clamp(88px,12vw,160px));position:relative}
+.req-cutout::before{content:"";position:absolute;left:-20%;right:-20%;bottom:-10%;height:80%;background:radial-gradient(closest-side,rgba(85,121,237,.28),transparent);z-index:0}
+.req-cutout img{position:relative;z-index:1;width:100%;height:auto}
+.js .req-cutout img{opacity:0;transform:translate3d(0,40px,0);transition:opacity 1.2s var(--out),transform 1.4s var(--out)}
+.js .req-cutout.in img{opacity:1;transform:none}
 
 /* names */
 .names{border-bottom:1px solid var(--line);background:var(--surface)}
@@ -399,6 +443,7 @@ section{position:relative}
 /* about */
 .about-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:clamp(40px,6vw,96px);align-items:start}
 .portrait{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:#ddd;margin:0;position:sticky;top:110px}
+.portrait picture{display:block;height:100%}
 .portrait img{width:100%;height:116%;object-fit:cover;will-change:transform;margin-top:-8%}
 .js .portrait{clip-path:inset(10% 8% 10% 8% round 24px);transition:clip-path 1.4s var(--out)}
 .js .portrait.in{clip-path:inset(0 0 0 0 round 24px)}
@@ -477,7 +522,12 @@ form .btn{width:100%;justify-content:center;margin-top:6px}
 
 /* footer */
 .foot{padding:72px 0 calc(40px + env(safe-area-inset-bottom,0px));font-size:14px;color:var(--muted)}
-.foot-big{font-size:clamp(48px,11vw,170px);line-height:.9;letter-spacing:-.06em;font-weight:500;color:var(--ink);margin:0 0 56px}
+.foot-top{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.foot-big{font-size:clamp(46px,9.4vw,150px);line-height:.9;letter-spacing:-.06em;font-weight:500;color:var(--ink);margin:0;padding-bottom:56px}
+.foot-chair{flex:none;display:block;height:clamp(220px,24vw,330px);margin-bottom:-1px}
+.foot-chair img{height:100%;width:auto}
+.js .foot-chair img{opacity:0;transform:translate3d(0,30px,0);transition:opacity 1.2s var(--out),transform 1.4s var(--out)}
+.js .foot-chair.in img{opacity:1;transform:none}
 .foot-big .em{color:var(--accent)}
 .foot .row{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;padding-top:28px;border-top:1px solid var(--line)}
 .foot nav{display:flex;flex-wrap:wrap;gap:24px}
@@ -505,11 +555,28 @@ form .btn{width:100%;justify-content:center;margin-top:6px}
   .nav .btn{margin-top:16px;height:50px;justify-content:center}
   .menu{display:block}
   .hdr .wrap{height:62px}
-  .hero{flex-direction:column;align-items:stretch;min-height:0}
-  .hero .wrap{padding-top:40px;padding-bottom:28px}
-  .hero-media{position:relative;inset:auto;order:2;aspect-ratio:4/3.4;margin:0 var(--pad) 28px;border-radius:20px}
-  .hero-media::after{display:none}
-  .hero-media img{object-position:80% 35%}
+  .hero-grid{grid-template-columns:1fr;min-height:0;gap:8px}
+  .hero-copy{padding:40px 0 8px}
+  .hero-art{min-height:0;height:clamp(460px,118vw,620px);margin:0 calc(-1 * var(--pad)) 0}
+  .arch{left:12%;right:12%;height:72%}
+  .arch-word{font-size:clamp(70px,22vw,120px)}
+  .cutout-wrap{--cx:-46%}
+  .c1{left:3%;top:26%}
+  .c2{right:3%;top:52%}
+  .c3{left:5%;bottom:7%}
+  .chip-in{padding:10px 12px;font-size:12px;gap:10px}
+  .chip-in b{font-size:13px}
+  .chip-in strong{font-size:24px}
+  .chip-in .ico{width:30px;height:30px}
+  .wide{aspect-ratio:4/3.6;border-radius:20px}
+  .wide img{object-position:72% 50%}
+  .wide-cap{right:16px;max-width:none;padding:16px 18px}
+  .wide-cap p{font-size:15px}
+  .side-photo{display:none}
+  .req-cutout{display:none}
+  .foot-top{flex-direction:column;align-items:flex-start}
+  .foot-big{padding-bottom:12px}
+  .foot-chair{align-self:flex-end;height:200px}
   .eyebrow{margin-bottom:22px;font-size:10.5px}
   .actions{margin-bottom:26px}
   .actions .btn{flex:1 1 auto;justify-content:center}
@@ -567,7 +634,8 @@ form .btn{width:100%;justify-content:center;margin-top:6px}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .rv,.js .fade-up,.js .compare tbody tr,.js .ans > p,.js .ans li{opacity:1;transform:none}
   .js .split .w > span{transform:none}
-  .js .portrait{clip-path:none}
+  .js .portrait,.js .wide,.js .side-photo{clip-path:none}
+  .js .hero-art .arch,.js .hero-art .cutout,.js .req-cutout img,.js .foot-chair img,.js .chip-f > .chip-in{opacity:1;transform:none}
   .js .hl{opacity:1;transform:none}
   .js .ico .d{stroke-dashoffset:0}
 }
@@ -603,12 +671,7 @@ form .btn{width:100%;justify-content:center;margin-top:6px}
 
 <!-- HERO -->
 <section class="hero" aria-labelledby="hero-title">
-  <picture class="hero-media">
-    <source media="(min-width: 900px)" srcset="assets/hero.webp" type="image/webp">
-    <source srcset="assets/hero-sm.webp" type="image/webp">
-    <img src="assets/hero.jpg" width="1537" height="1023" alt="Unnati Khushlani, content engineer, smiling at her desk with a laptop in a bright workspace" fetchpriority="high" decoding="async">
-  </picture>
-  <div class="wrap">
+  <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="eyebrow fade-up" style="--d:0ms"><i aria-hidden="true"></i>Content engineer · IT, operations &amp; security</p>
       <h1 id="hero-title" class="split" data-split>Get cited,<br> <span class="em">not just ranked.</span></h1>
@@ -618,10 +681,18 @@ form .btn{width:100%;justify-content:center;margin-top:6px}
         <a class="btn btn-dark" href="#request" data-magnetic><span>Get a free AI Visibility Snapshot</span> <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.6"/></svg></a>
         <a class="btn btn-line" href="#work" data-magnetic>Explore selected work</a>
       </div>
-      <a class="cite fade-up" style="--d:780ms" href="#proof">
-        <svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg>
-        <p><strong>Virima, cited in Google's AI Overview</strong>For "CMDB software", listed right after ServiceNow.</p>
+    </div>
+    <div class="hero-art">
+      <div class="arch" data-depth-y="0.03" aria-hidden="true"><span class="arch-word">cited.</span></div>
+      <picture class="cutout-wrap" data-depth-y="-0.05" data-depth-p="6">
+        <source media="(max-width: 899px)" srcset="assets/img/hero-cutout-640.webp">
+        <img class="cutout" src="assets/img/hero-cutout.webp" width="1000" height="1742" alt="Unnati Khushlani, content engineer, smiling and holding a tablet, wearing a cream blazer" fetchpriority="high" decoding="async">
+      </picture>
+      <a class="chip-f c1" href="#proof" data-depth-y="-0.12" data-depth-p="16">
+        <span class="chip-in"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg><span><b>Cited in Google's AI Overview</b>Virima · "CMDB software"</span></span>
       </a>
+      <div class="chip-f c2" data-depth-y="-0.2" data-depth-p="24" aria-hidden="true"><span class="chip-in"><strong>100<sup>+</sup></strong><span>GEO-ready<br>articles</span></span></div>
+      <div class="chip-f c3" data-depth-y="-0.08" data-depth-p="12" aria-hidden="true"><span class="chip-in"><strong>50<sup>+</sup></strong><span>SaaS companies<br>written for</span></span></div>
     </div>
   </div>
 </section>
@@ -715,6 +786,19 @@ form .btn{width:100%;justify-content:center;margin-top:6px}
         <p>Find citation gaps, third-party sources and competitor mentions. Track visibility alongside organic search and qualified demand.</p>
       </article>
     </div>
+  </div>
+</section>
+
+<!-- DESK BAND -->
+<section class="band-photo" aria-label="Unnati at work">
+  <div class="wrap">
+    <figure class="wide" data-reveal>
+      <picture>
+        <source media="(max-width: 899px)" srcset="assets/img/desk-1000.webp">
+        <img src="assets/img/desk.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Unnati Khushlani smiling at her desk while working on a laptop, with a notebook and coffee mug beside her" data-parallax="0.07">
+      </picture>
+      <figcaption class="wide-cap rv"><span>From research to sign-off</span><p>One desk, one standard. The person who studies your category writes and edits the work.</p></figcaption>
+    </figure>
   </div>
 </section>
 
@@ -828,6 +912,7 @@ form .btn{width:100%;justify-content:center;margin-top:6px}
         <li>Prioritise practical next steps.</li>
       </ol>
       <a class="btn btn-dark rv" href="#request" data-magnetic><span>Request your free AI Visibility Snapshot</span> <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      <div class="note rv"><img src="assets/img/avatar.webp" width="200" height="200" loading="lazy" decoding="async" alt="Unnati Khushlani"><p><b>I review every Snapshot myself.</b> You'll get my own notes on what I found and what I'd fix first.</p></div>
     </div>
     <div class="chat rv" role="img" aria-label="Illustration: a buyer asks an AI assistant for IT asset management software, and the answer lists three vendors while a fourth slot asks whether your product is included.">
       <div class="chat-top"><span>AI answer</span><span>Illustrative</span></div>
@@ -976,7 +1061,7 @@ form .btn{width:100%;justify-content:center;margin-top:6px}
 <section class="about band-soft sec" id="about" aria-labelledby="about-title">
   <div class="wrap about-grid">
     <figure class="portrait" data-reveal>
-      <img src="assets/unnati-portrait.webp" width="640" height="800" loading="lazy" decoding="async" alt="Portrait of Unnati Khushlani, content engineer based in Indore, India" data-parallax="0.06">
+      <picture><source media="(max-width: 899px)" srcset="assets/img/about-600.webp"><img src="assets/img/about.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Portrait of Unnati Khushlani, content engineer based in Indore, India, seated in a cream blazer" data-parallax="0.06"></picture>
       <figcaption>Indore, India · working worldwide</figcaption>
     </figure>
     <div>
@@ -1024,6 +1109,9 @@ form .btn{width:100%;justify-content:center;margin-top:6px}
     <div class="sticky">
       <p class="kicker rv"><b>11</b> FAQ</p>
       <h2 id="faq-title" class="split" data-split>Fair <span class="em">questions.</span></h2>
+      <figure class="side-photo" data-reveal>
+        <picture><source media="(max-width: 899px)" srcset="assets/img/window-600.webp"><img src="assets/img/window.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Unnati Khushlani looking out of a window, arms folded, in an olive blazer" data-parallax="0.05"></picture>
+      </figure>
     </div>
     <div class="faq rv">
       <details><summary>What is a content engineer? <i aria-hidden="true"></i></summary><div class="ans-body"><div><p>A content engineer designs the system behind content, not just individual articles. That covers the buyer research, query mapping, page structure, internal linking, editorial standards and workflows that make a company's expertise easy to find, understand and reference.</p></div></div></details>
@@ -1052,6 +1140,7 @@ form .btn{width:100%;justify-content:center;margin-top:6px}
         <a href="mailto:khushlaniunnati4@gmail.com?subject=AI%20Visibility%20Snapshot">khushlaniunnati4@gmail.com <span>Email</span></a>
         <a href="https://www.linkedin.com/in/unnati-khushlani-a9a14a159/" target="_blank" rel="noopener">Unnati Khushlani <span>LinkedIn</span></a>
       </div>
+      <picture class="req-cutout" aria-hidden="true"><source media="(max-width: 1200px)" srcset="assets/img/folded-cutout-480.webp"><img src="assets/img/folded-cutout.webp" width="760" height="1033" loading="lazy" decoding="async" alt=""></picture>
     </div>
     <form class="rv" id="snapshot-form" novalidate>
       <h3>Request a free AI Visibility Snapshot</h3>
@@ -1078,7 +1167,10 @@ form .btn{width:100%;justify-content:center;margin-top:6px}
 
 <footer class="foot">
   <div class="wrap">
-    <p class="foot-big" aria-hidden="true">Get cited,<br><span class="em">not just ranked.</span></p>
+    <div class="foot-top">
+      <p class="foot-big" aria-hidden="true">Get cited,<br><span class="em">not just ranked.</span></p>
+      <picture class="foot-chair"><source media="(max-width: 899px)" srcset="assets/img/chair-cutout-320.webp"><img src="assets/img/chair-cutout.webp" width="560" height="910" loading="lazy" decoding="async" alt="Unnati Khushlani sitting in an armchair, smiling, in a maroon shirt"></picture>
+    </div>
     <div class="row">
       <span>© <span id="yr">2026</span> Unnati Khushlani · Uno</span>
       <nav aria-label="Footer"><a href="#services">Services</a><a href="#work">Work</a><a href="#faq">FAQ</a><a href="mailto:khushlaniunnati4@gmail.com">Email</a><a href="https://www.linkedin.com/in/unnati-khushlani-a9a14a159/" target="_blank" rel="noopener">LinkedIn</a></nav>

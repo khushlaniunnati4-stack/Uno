@@ -65,7 +65,14 @@
 
   /* ---------- cached layout ---------- */
   const hdr = $('.hdr'), bar = $('.progress'), nav = $('#nav');
-  const heroImg = $('.hero-media img'), heroCopy = $('.hero-copy');
+  const heroCopy = $('.hero-copy');
+  const layers = $$('[data-depth-y]').map(el => ({ el, sy: +el.dataset.depthY, p: +(el.dataset.depthP || 0) }));
+  let pxT = 0, pyT = 0, px = 0, py = 0;
+  const heroEl = $('.hero');
+  if (fine && !reduce && heroEl) {
+    heroEl.addEventListener('pointermove', e => { pxT = e.clientX / innerWidth - 0.5; pyT = e.clientY / innerHeight - 0.5; });
+    heroEl.addEventListener('pointerleave', () => { pxT = 0; pyT = 0; });
+  }
   const parallax = $$('[data-parallax]').map(img => ({ img, f: +img.dataset.parallax, top: 0, h: 0 }));
   let docMax = 1, vh = innerHeight;
   const measure = () => {
@@ -106,7 +113,6 @@
       lastY = y;
       bar.style.transform = `scaleX(${Math.min(1, y / docMax)})`;
       if (!reduce && isWide() && y < vh * 1.2) {
-        heroImg.style.transform = `translate3d(0,${(y * 0.16).toFixed(2)}px,0) scale(${(1.06 + y * 0.00007).toFixed(4)})`;
         heroCopy.style.transform = `translate3d(0,${(y * 0.07).toFixed(2)}px,0)`;
         heroCopy.style.opacity = Math.max(0, 1 - y / (vh * 0.95)).toFixed(3);
       }
@@ -114,6 +120,15 @@
         if (p.top + p.h < y || p.top > y + vh) return;
         const prog = (p.top + p.h / 2 - (y + vh / 2)) / vh;
         p.img.style.transform = `translate3d(0,${(prog * -100 * p.f).toFixed(2)}%,0)`;
+      });
+    }
+
+    if (!reduce && layers.length && y < vh * 1.3) {
+      px += (pxT - px) * Math.min(1, dt * 0.006); py += (pyT - py) * Math.min(1, dt * 0.006);
+      layers.forEach(l => {
+        const tx = -px * l.p, ty = y * l.sy - py * l.p;
+        const base = l.el.classList.contains('cutout-wrap') ? 'translateX(var(--cx,-44%)) ' : '';
+        l.el.style.transform = `${base}translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0)`;
       });
     }
 
@@ -127,7 +142,7 @@
   };
 
   /* ---------- reveals ---------- */
-  const revealTargets = $$('.rv, .split:not(#hero-title), [data-reveal], .shot, .compare');
+  const revealTargets = $$('.rv, .split:not(#hero-title), [data-reveal], .shot, .compare, .req-cutout, .foot-chair');
   const reveal = el => {
     el.classList.add('in');
     if (el.querySelector('.ico') || el.classList.contains('pillar')) el.classList.add('drawn');

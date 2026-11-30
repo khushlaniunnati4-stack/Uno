@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitch Emailer · Uno</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Serif+Display&display=swap">
+<style>
+  :root{
+    --bg:#f6f4ef; --card:#fff; --ink:#1b1b1f; --muted:#6b6b73; --line:#e4e1d8;
+    --accent:#1f4d3a; --accent-soft:#e6efe9; --warn:#a4361f; --warn-soft:#fbeae5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "DM Sans",system-ui,sans-serif}
+  header{padding:28px 32px 8px;max-width:1240px;margin:0 auto}
+  h1{font:400 30px/1.1 "DM Serif Display",Georgia,serif;margin:0 0 4px}
+  header p{margin:0;color:var(--muted)}
+  main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;padding:20px 32px 48px;max-width:1240px;margin:0 auto}
+  @media (max-width:900px){main{grid-template-columns:1fr;padding:16px}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .card h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;font-weight:600}
+  .stack{display:flex;flex-direction:column;gap:16px}
+  label{display:block;font-weight:500;font-size:13.5px;margin-bottom:5px}
+  label small{font-weight:400;color:var(--muted)}
+  input,textarea,select{width:100%;font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fcfbf8;color:var(--ink)}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+  textarea{resize:vertical;min-height:70px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .field{margin-bottom:12px}
+  .field.missing input,.field.missing textarea{border-color:var(--warn);background:var(--warn-soft)}
+  .angles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .angle{border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:#fcfbf8}
+  .angle input{display:none}
+  .angle b{display:block;font-size:14px}
+  .angle span{font-size:12.5px;color:var(--muted)}
+  .angle.on{border-color:var(--accent);background:var(--accent-soft)}
+  .hooks{display:flex;flex-direction:column;gap:6px}
+  .hooks label{font-weight:400;display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:9px;padding:8px 10px;cursor:pointer;margin:0;background:#fcfbf8}
+  .hooks label.on{border-color:var(--accent);background:var(--accent-soft)}
+  .hooks input{width:auto;margin-top:4px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:1px solid var(--line);border-radius:99px;padding:4px 11px;font-size:13px;cursor:pointer;background:#fcfbf8;user-select:none}
+  .chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .out-subject{font-weight:600}
+  #body,#fu{min-height:300px;font:14.5px/1.6 "DM Sans",system-ui,sans-serif;background:#fff}
+  #fu{min-height:130px}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+  button,.btn{font:inherit;font-weight:500;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:9px;padding:8px 14px;cursor:pointer;text-decoration:none;font-size:14px}
+  button.ghost,.btn.ghost{background:#fff;color:var(--accent)}
+  button:disabled,.btn.disabled{opacity:.4;pointer-events:none}
+  .meta{font-size:12.5px;color:var(--muted);margin-left:auto}
+  .alert{border-radius:10px;padding:10px 12px;font-size:13.5px;margin-bottom:12px}
+  .alert.warn{background:var(--warn-soft);color:var(--warn)}
+  .alert.ok{background:var(--accent-soft);color:var(--accent)}
+  .note{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .hidden{display:none}
+  .sticky{position:sticky;top:16px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Pitch Emailer</h1>
+  <p>Fact-first cold emails. Every hook is something the prospect can check. Nothing goes out with a blank.</p>
+</header>
+
+<main>
+  <!-- LEFT: inputs -->
+  <div class="stack">
+    <section class="card">
+      <h2>1 · Prospect</h2>
+      <div class="row">
+        <div class="field" data-key="company"><label>Company</label><input id="company" placeholder="Firstwork"></div>
+        <div class="field" data-key="first"><label>First name <small>(optional)</small></label><input id="first" placeholder="Rishabh"></div>
+      </div>
+      <div class="field" data-key="to"><label>Email</label><input id="to" type="email" placeholder="name@company.com"></div>
+      <div class="field" data-key="category"><label>Category, the way buyers say it</label><input id="category" placeholder="frontline onboarding and compliance"></div>
+    </section>
+
+    <section class="card">
+      <h2>2 · Angle</h2>
+      <div class="angles" id="angles">
+        <label class="angle on"><input type="radio" name="angle" value="funding" checked><b>Just raised</b><span>New round, new pressure to stand out</span></label>
+        <label class="angle"><input type="radio" name="angle" value="ai"><b>AI visibility gap</b><span>Missing from ChatGPT's answer</span></label>
+        <label class="angle"><input type="radio" name="angle" value="hiring"><b>Hiring a writer</b><span>Their job post asks for the wrong thing</span></label>
+        <label class="angle"><input type="radio" name="angle" value="content"><b>Content observation</b><span>Something specific you saw on their blog</span></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3 · The facts the hook rests on</h2>
+
+      <div class="angle-fields" data-angle="funding">
+        <div class="row">
+          <div class="field" data-key="round"><label>Round</label><input id="round" placeholder="$15M Series A"></div>
+          <div class="field" data-key="useOfFunds"><label>What it buys them</label><input id="useOfFunds" placeholder="a US and Europe push"></div>
+        </div>
+        <div class="field" data-key="buzz"><label>Phrase every vendor in the space uses</label><input id="buzz" placeholder="AI agents for HR"></div>
+      </div>
+
+      <div class="angle-fields hidden" data-angle="ai">
+        <div class="field" data-key="query"><label>Exact query you ran in ChatGPT</label><input id="query" placeholder="best AI tools for frontline onboarding and compliance"></div>
+        <div class="field" data-key="competitor"><label>Competitor that came up <small>(run the query first)</small></label><input id="competitor" placeholder="Fountain"></div>
+      </div>
+
+      <div class="angle-fields hidden" data-angle="hiring">
+        <div class="row">
+          <div class="field" data-key="role"><label>Role they're hiring</label><input id="role" placeholder="Content Marketing Manager"></div>
+          <div class="field" data-key="competitorH"><label>Competitor <small>(optional)</small></label><input id="competitorH" placeholder="Fountain"></div>
+        </div>
+        <div class="field" data-key="jd"><label>Line quoted from the job post</label><input id="jd" placeholder="4 SEO blogs a month"></div>
+      </div>
+
+      <div class="angle-fields hidden" data-angle="content">
+        <div class="field" data-key="observation"><label>What you saw <small>(one checkable sentence)</small></label><textarea id="observation" placeholder="Three of your last five posts are 'what is onboarding' explainers."></textarea></div>
+      </div>
+
+      <div class="field" data-key="edge"><label>Their real edge <small>(what makes them different, not louder)</small></label><textarea id="edge" placeholder="the forward-deployed engineers, and the fact that nobody has to rip out their HRIS"></textarea></div>
+      <div class="field" data-key="buyer"><label>Who buys it <small>(optional)</small></label><input id="buyer" placeholder="a staffing or logistics ops head"></div>
+    </section>
+
+    <section class="card">
+      <h2>4 · Hook</h2>
+      <div class="hooks" id="hooks"></div>
+    </section>
+
+    <section class="card">
+      <h2>5 · Proof and ask</h2>
+      <label>Past clients to name <small>(pick 2–4, closest to their space first)</small></label>
+      <div class="chips" id="clients"></div>
+      <div class="field" style="margin-top:14px" data-key="cta"><label>Ask</label><input id="cta"></div>
+      <div class="field" data-key="link"><label>Link under your name</label>
+        <select id="link">
+          <option value="https://www.thebeyondbranding.com/showcase/unnati-khushlani/">Website: thebeyondbranding.com/showcase/unnati-khushlani</option>
+          <option value="https://writerunnati.notion.site/fd352e91bbb040eca6a7961f02d85d6f?v=ebf999c6bf744070ab17cb8176b29b09">Notion portfolio</option>
+          <option value="">No link</option>
+        </select>
+      </div>
+    </section>
+  </div>
+
+  <!-- RIGHT: output -->
+  <div>
+    <div class="sticky stack">
+      <section class="card">
+        <h2>Email</h2>
+        <div id="status"></div>
+        <div class="field"><label>Subject</label><input id="subject" class="out-subject"></div>
+        <label>Body</label>
+        <textarea id="body" spellcheck="true"></textarea>
+        <div class="bar">
+          <a class="btn" id="gmail" target="_blank" rel="noopener">Open in Gmail</a>
+          <button class="ghost" id="copy">Copy body</button>
+          <button class="ghost hidden" id="reset">Reset to generated</button>
+          <span class="meta" id="count"></span>
+        </div>
+        <p class="note">Edit the body freely. Your edits stick until you press Reset.</p>
+      </section>
+
+      <section class="card">
+        <h2>Follow-up · send in 2 days if no reply</h2>
+        <div class="field" data-key="fuPoint"><label>One-line point <small>(edit if you like)</small></label><input id="fuPoint"></div>
+        <textarea id="fu"></textarea>
+        <div class="bar">
+          <button class="ghost" id="copyFu">Copy follow-up</button>
+          <span class="meta">Reply in the same thread so it stacks under the first email.</span>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>
+const CLIENTS = [
+  {name:"Glean", tag:"AI / enterprise search"},
+  {name:"Sprinto", tag:"compliance"},
+  {name:"Keka", tag:"HR tech"},
+  {name:"Workwize", tag:"HR / IT ops"},
+  {name:"Document360", tag:"knowledge base"},
+  {name:"Virima", tag:"IT operations"},
+  {name:"Noterro", tag:"health tech"},
+];
+let picked = ["Glean","Sprinto","Keka"];
+let bodyEdited = false;
+const $ = id => document.getElementById(id);
+const v = id => ($(id)?.value || "").trim();
+
+// Hook options per angle. Each returns text or null when a required field is empty.
+const HOOKS = {
+  funding: [
+    {id:"f1", label:"Buys a push, invites the noise",
+     needs:["round","company","useOfFunds","buzz"],
+     text:()=>`${v("round")} buys ${v("company")} ${v("useOfFunds")}. It also puts you in front of buyers who've heard "${v("buzz")}" from every vendor this year.`},
+    {id:"f2", label:"More content vs different content",
+     needs:["round"],
+     text:()=>`${v("round")} money usually buys more content. It rarely buys different content.`},
+  ],
+  ai: [
+    {id:"a1", label:"The ChatGPT test",
+     needs:["query","competitor","company"],
+     text:()=>`Asked ChatGPT "${v("query")}" this morning. ${v("competitor")} came up. ${v("company")} didn't.`},
+    {id:"a2", label:"The shortlist",
+     needs:["category","company"],
+     text:()=>`Buyers shortlisting ${v("category")} tools now ask ChatGPT before they book a demo. Right now, it doesn't name ${v("company")}.`},
+  ],
+  hiring: [
+    {id:"h1", label:"Quote the job post back",
+     needs:["role","jd"],
+     text:()=>`Your ${v("role")} listing asks for "${v("jd")}". That will get you more of what ${v("competitorH") || "the rest of your category"} already publishes.`},
+    {id:"h2", label:"System before the hire",
+     needs:["role","company"],
+     text:()=>`A ${v("role")} hire will run ${v("company")}'s content. Someone still has to decide what it should say first.`},
+  ],
+  content: [
+    {id:"c1", label:"Lead with what you saw",
+     needs:["observation"],
+     text:()=>v("observation").replace(/\s*$/,"").replace(/([^.!?])$/,"$1.")},
+  ],
+};
+let hookChoice = {funding:"f1", ai:"a1", hiring:"h1", content:"c1"};
+
+const angle = () => document.querySelector('input[name="angle"]:checked').value;
+
+function clientsLine(){
+  const p = picked.slice(0,4);
+  if(!p.length) return "";
+  if(p.length===1) return p[0];
+  return p.slice(0,-1).join(", ") + " and " + p[p.length-1];
+}
+
+function requiredKeys(){
+  const h = HOOKS[angle()].find(x=>x.id===hookChoice[angle()]);
+  const base = ["to","company","edge","cta"];
+  return [...new Set([...base, ...h.needs])];
+}
+
+function buildSubject(){
+  const c = v("company") || "[company]";
+  switch(angle()){
+    case "funding": return `${c} after the ${v("round").replace(/^\$[\d.,]+[MBK]?\s*/i,"") || "raise"}`;
+    case "ai": return `${c} is missing from ChatGPT's answer`;
+    case "hiring": return `Your ${v("role") || "content"} opening`;
+    default: return `A note on ${c}'s content`;
+  }
+}
+
+function buildBody(){
+  const a = angle();
+  const h = HOOKS[a].find(x=>x.id===hookChoice[a]);
+  const company = v("company");
+  const lines = [];
+  lines.push(h.text());
+
+  // Thesis line: their edge
+  const buyer = v("buyer");
+  let thesis = `Your real edge is ${v("edge")}.`;
+  if(a==="funding" && hookChoice.funding==="f1") thesis = `Your real edge isn't the category label. It's ${v("edge")}.`;
+  thesis += buyer ? ` That's the story ${buyer} buys, and generic "${v("category") || "category"}" content buries it.`
+                  : ` Generic content in this category buries it.`;
+  if(a==="ai") thesis = `AI answers cite whoever has something specific to say. ${company}'s is ${v("edge")}, and right now there's nothing published that makes it citable.`;
+  lines.push(thesis);
+
+  // Proof
+  const cl = clientsLine();
+  lines.push(`I'm Uno, a B2B SaaS content engineer.${cl ? ` I've built content for ${cl}.` : ""} I find what makes a company different, not louder, and build the content system around it: original research, founder POV, customer stories, and pages built to get cited in AI answers.`);
+
+  // Ask
+  lines.push(v("cta"));
+
+  const link = $("link").value;
+  lines.push("Uno" + (link ? "\n" + link : ""));
+  return lines.join("\n\n");
+}
+
+function buildFollowUp(){
+  const point = v("fuPoint");
+  const link = $("link").value;
+  return `${point}\n\nWorth 15 minutes this week?\n\nUno` + (link ? "\n" + link : "");
+}
+
+function defaultFuPoint(){
+  const c = v("company") || "[company]";
+  const cat = v("category") || "your category";
+  return `Still think ${c} could be the name ChatGPT gives when buyers ask about ${cat}.`;
+}
+
+function renderHooks(){
+  const a = angle();
+  const wrap = $("hooks"); wrap.innerHTML = "";
+  HOOKS[a].forEach(h=>{
+    const lab = document.createElement("label");
+    lab.className = h.id===hookChoice[a] ? "on" : "";
+    const missing = h.needs.filter(k=>!v(k));
+    const preview = missing.length ? `<em style="color:var(--muted)">Fill: ${missing.join(", ")}</em>` : h.text();
+    lab.innerHTML = `<input type="radio" name="hook" value="${h.id}" ${h.id===hookChoice[a]?"checked":""}><div><b style="font-size:12.5px;color:var(--muted)">${h.label}</b><br>${preview}</div>`;
+    lab.querySelector("input").addEventListener("change",()=>{hookChoice[a]=h.id; bodyEdited=false; update();});
+    wrap.appendChild(lab);
+  });
+}
+
+function renderClients(){
+  const wrap = $("clients"); wrap.innerHTML="";
+  CLIENTS.forEach(c=>{
+    const el = document.createElement("span");
+    el.className = "chip" + (picked.includes(c.name)?" on":"");
+    el.title = c.tag; el.textContent = c.name;
+    el.onclick = ()=>{ picked = picked.includes(c.name) ? picked.filter(x=>x!==c.name) : [...picked, c.name]; bodyEdited=false; renderClients(); update(); };
+    wrap.appendChild(el);
+  });
+}
+
+function update(){
+  const a = angle();
+  document.querySelectorAll(".angle").forEach(el=>el.classList.toggle("on", el.querySelector("input").checked));
+  document.querySelectorAll(".angle-fields").forEach(el=>el.classList.toggle("hidden", el.dataset.angle!==a));
+  renderHooks();
+
+  // validation
+  const req = requiredKeys();
+  const missing = req.filter(k=>!v(k));
+  document.querySelectorAll(".field[data-key]").forEach(f=>f.classList.toggle("missing", missing.includes(f.dataset.key)));
+  const emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("to"));
+
+  $("subject").value = buildSubject();
+  if(!bodyEdited) $("body").value = missing.length ? "" : buildBody();
+  $("reset").classList.toggle("hidden", !bodyEdited);
+
+  const body = $("body").value;
+  const leftover = /\{\{|\[company\]|\[.*?\]/.test(body + $("subject").value);
+  const status = $("status");
+  let ready = !missing.length && emailOk && !leftover && body.trim();
+  if(missing.length){
+    status.innerHTML = `<div class="alert warn">Fill before sending: <b>${missing.join(", ")}</b></div>`;
+  } else if(!emailOk){
+    status.innerHTML = `<div class="alert warn">Check the email address.</div>`;
+  } else if(leftover){
+    status.innerHTML = `<div class="alert warn">There's a placeholder left in the email. Replace it before sending.</div>`;
+  } else {
+    status.innerHTML = `<div class="alert ok">Ready. Read it once out loud, then send.</div>`;
+  }
+
+  const words = body.trim() ? body.trim().split(/\s+/).length : 0;
+  $("count").textContent = words ? `${words} words${words>130?" · aim for under 130":""}` : "";
+
+  const gm = $("gmail");
+  gm.href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(v("to")) +
+            "&su=" + encodeURIComponent($("subject").value) + "&body=" + encodeURIComponent(body);
+  gm.classList.toggle("disabled", !ready);
+  $("copy").disabled = !ready;
+
+  if(!$("fuPoint").dataset.touched) $("fuPoint").value = defaultFuPoint();
+  $("fu").value = buildFollowUp();
+}
+
+// defaults
+$("cta").value = "Open to 15 minutes? I'll bring three content plays I'd run first.";
+
+document.querySelectorAll("input,textarea,select").forEach(el=>{
+  if(["body","fu","subject"].includes(el.id)) return;
+  el.addEventListener("input", ()=>{ if(el.id==="fuPoint") el.dataset.touched="1"; else bodyEdited=false; update(); });
+  el.addEventListener("change", ()=>{ bodyEdited=false; update(); });
+});
+$("body").addEventListener("input", ()=>{ bodyEdited=true; update(); });
+$("reset").onclick = ()=>{ bodyEdited=false; update(); };
+const copy = (text, btn) => navigator.clipboard.writeText(text).then(()=>{ const t=btn.textContent; btn.textContent="Copied"; setTimeout(()=>btn.textContent=t,1200); });
+$("copy").onclick = e => copy($("body").value, e.target);
+$("copyFu").onclick = e => copy($("fu").value, e.target);
+
+renderClients();
+update();
+</script>
+</body>
+</html>

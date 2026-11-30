@@ -1,0 +1,35 @@
+:root{--ink:#151515;--paper:#FAFAF8;--soft:#F0F1ED;--accent:#5579ED;--accent-ink:#3E5FD0;--wash:#EEF2FE;--body:#4A4A4A;--muted:#6B6B6B}
+section{padding:128px;background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;display:flex;flex-direction:column}
+section.dark{background:var(--ink);color:#F3F3EE}
+section.wash{background:var(--wash)}
+.eyebrow{font-size:24px;font-weight:600;color:var(--accent-ink);margin:0 0 24px}
+.dark .eyebrow{color:#9DB0F5}
+h1{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:120px;line-height:1.02;margin:0}
+h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:72px;line-height:1.08;margin:0 0 48px}
+h3{font-size:32px;font-weight:600;margin:0 0 12px}
+p{font-size:32px;line-height:1.4;margin:0;color:var(--body)}
+.dark p{color:#C9CBD2}
+.accent{color:var(--accent)}
+.dark .accent{color:#9DB0F5}
+.lede{font-size:40px;line-height:1.35;max-width:1300px;margin-top:40px}
+.meta{margin-top:auto;font-size:24px;color:var(--muted)}
+.dark .meta{color:#A7A9B0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.card{background:#FFFFFF;border:2px solid #E6E6E0;border-radius:24px;padding:40px}
+.card p{font-size:26px}
+.num{font-family:'DM Serif Display',Georgia,serif;font-size:56px;color:var(--accent);line-height:1;margin-bottom:20px}
+.chip{background:#FBFBF8;color:var(--ink);border-radius:24px;padding:40px 48px;width:720px}
+.chip .q{font-size:24px;color:var(--muted);margin-bottom:12px}
+.chip .a{font-size:36px;color:var(--ink);padding-top:16px;border-top:2px solid #E6E6E0;margin-top:16px}
+.chip b{color:var(--accent-ink)}
+.row{display:flex;gap:64px;align-items:center;justify-content:space-between}
+.steps{display:flex;flex-direction:column;gap:18px}
+.step{display:grid;grid-template-columns:72px 1fr;gap:24px;align-items:baseline;border-top:2px solid #E6E6E0;padding-top:18px}
+.step .n{font-family:'DM Serif Display',Georgia,serif;font-size:40px;color:var(--accent)}
+.step p{font-size:28px}
+.step b{color:var(--ink)}
+.logos{display:flex;flex-wrap:wrap;gap:24px}
+.logo{font-size:44px;font-weight:600;color:var(--ink);background:#FFFFFF;border:2px solid #E6E6E0;border-radius:20px;padding:28px 44px}
+.big{font-family:'DM Serif Display',Georgia,serif;font-size:96px;line-height:1;color:var(--accent)}
+.stat p{font-size:26px;margin-top:12px}

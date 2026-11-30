@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uno Daily Brief</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Serif+Display&display=swap">
+<style>
+/* VOICE: calm morning memo, one person's to-do sheet
+   IDEA: a desk pad: date at top, today's list, the pipeline strip
+   PICTURE: the task list itself, then a pipeline row of counts
+   COLOUR and TYPE: Uno's site tokens, DM Serif Display + DM Sans, blue accent
+   LAYOUT: one column, max 760px, sections stacked */
+:root{color-scheme:light dark;
+  --bg:light-dark(#FAFAF8,#121314);--card:light-dark(#FFFFFF,#1b1c1e);--ink:light-dark(#151515,#ECECE8);
+  --muted:light-dark(#666666,#A3A39E);--line:light-dark(#EAEAE5,#2c2d30);--soft:light-dark(#F0F1ED,#202124);
+  --accent:#5579ED;--accent-ink:light-dark(#3E5FD0,#8FA6F5);--wash:light-dark(#EEF2FE,#1d2540)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 64px}
+.date{color:var(--muted);font-size:14px;margin:0 0 6px}
+h1{font:400 clamp(32px,6vw,46px)/1.05 "DM Serif Display",Georgia,serif;margin:0 0 10px;text-wrap:balance}
+.lead{margin:0 0 28px;color:var(--muted);max-width:60ch}
+h2{font:400 24px/1.2 "DM Serif Display",Georgia,serif;margin:36px 0 12px}
+.tasks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.tasks li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.tasks input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent)}
+.tasks b{display:block;font-weight:600}
+.tasks span{color:var(--muted);font-size:14.5px}
+.tasks li.done b{text-decoration:line-through;color:var(--muted)}
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.pipe div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.pipe strong{display:block;font:400 30px/1 "DM Serif Display",Georgia,serif;color:var(--accent-ink)}
+.pipe small{color:var(--muted);font-size:13px}
+@media(max-width:600px){.pipe{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.note{background:var(--wash);border-radius:12px;padding:14px 16px;font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{color:var(--accent-ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;font-size:14.5px;min-height:44px;display:inline-flex;align-items:center}
+.links a:hover{border-color:var(--accent)}
+.upd{margin-top:40px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="date" id="date">Brief for Tuesday, 1 December 2026</p>
+  <h1>Four things today. The Virima numbers matter most.</h1>
+  <p class="lead">Everything is set up. Today is about the two inputs only you can supply: the case-study numbers and the first Snapshots.</p>
+
+  <h2>Today</h2>
+  <ul class="tasks" id="tasks">
+    <li><input type="checkbox" aria-label="done"><div><b>Get Virima's Search Console numbers</b><span>Clicks and impressions before and after your work. This turns the AI Overview screenshot into a case study.</span></div></li>
+    <li><input type="checkbox" aria-label="done"><div><b>Reply to Ayush on the website</b><span>Seven items to confirm, listed in the sales plan doc: Glean, your current role, the numbers, the headline.</span></div></li>
+    <li><input type="checkbox" aria-label="done"><div><b>Run Snapshots for Hatz AI and Reach Security</b><span>Ask Claude to "run the AI Visibility Snapshot for Hatz AI", then run the 20 questions in ChatGPT, Perplexity and Google.</span></div></li>
+    <li><input type="checkbox" aria-label="done"><div><b>Find the marketing leads on LinkedIn</b><span>Hatz AI, Reach Security and MokN. MokN just hired its first North America VP of Marketing.</span></div></li>
+  </ul>
+
+  <h2>Coming up</h2>
+  <div class="note"><b>Wed 2 Dec, 5:00 pm:</b> the Firstwork follow-up to Rishabh goes out on its own if he hasn't replied. You'll get an update in that chat.</div>
+
+  <h2>Pipeline</h2>
+  <div class="pipe" id="pipe">
+    <div><strong>12</strong><small>To research</small></div>
+    <div><strong>0</strong><small>Drafts waiting</small></div>
+    <div><strong>1</strong><small>Emailed</small></div>
+    <div><strong>0</strong><small>Replied</small></div>
+    <div><strong>0</strong><small>Calls booked</small></div>
+  </div>
+
+  <h2>Replies and drafts</h2>
+  <div class="note" id="inbox">No replies yet. New lead drafts will appear in your Gmail drafts from tomorrow morning; each one is listed here with a link.</div>
+
+  <h2>Your tools</h2>
+  <div class="links">
+    <a href="https://claude.ai/artifact/EKWRbyAA8QTA7ffxRfzHZA">Sales plan and lead list</a>
+    <a href="https://claude.ai/artifact/VJkyYFeBiPwzhDXL7WSyUL">Pitch Emailer</a>
+    <a href="https://www.thebeyondbranding.com/showcase/unnati-khushlani/">Your website</a>
+    <a href="https://mail.google.com/mail/u/0/#drafts">Gmail drafts</a>
+  </div>
+
+  <p class="upd" id="updated">Updated Mon 30 Nov, 7:30 pm IST. Refreshes every morning at 10:47 am IST.</p>
+</div>
+<script>
+{
+  const boxes=[...document.querySelectorAll('.tasks input')];
+  const key='uno-brief-'+(document.getElementById('date').textContent||'');
+  let saved=[];try{saved=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+  boxes.forEach((b,i)=>{b.checked=!!saved[i];b.closest('li').classList.toggle('done',b.checked);
+    b.addEventListener('change',()=>{b.closest('li').classList.toggle('done',b.checked);
+      try{localStorage.setItem(key,JSON.stringify(boxes.map(x=>x.checked)))}catch(e){}})});
+}
+</script>
+</body>
+</html>

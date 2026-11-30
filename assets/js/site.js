@@ -66,7 +66,7 @@
   /* ---------- cached layout ---------- */
   const hdr = $('.hdr'), bar = $('.progress'), nav = $('#nav');
   const heroCopy = $('.hero-copy');
-  const layers = $$('[data-depth-y]').map(el => ({ el, sy: +el.dataset.depthY, p: +(el.dataset.depthP || 0) }));
+  const layers = $$('[data-depth-y]').map(el => ({ el, sy: +el.dataset.depthY, p: +(el.dataset.depthP || 0), anchor: el.hasAttribute('data-anchor') }));
   let pxT = 0, pyT = 0, px = 0, py = 0;
   const heroEl = $('.hero');
   if (fine && !reduce && heroEl) {
@@ -126,7 +126,9 @@
     if (!reduce && layers.length && y < vh * 1.3) {
       px += (pxT - px) * Math.min(1, dt * 0.006); py += (pyT - py) * Math.min(1, dt * 0.006);
       layers.forEach(l => {
-        const tx = -px * l.p, ty = y * l.sy - py * l.p;
+        const tx = -px * l.p;
+        let ty = y * l.sy - py * l.p;
+        if (l.anchor) ty = Math.max(0, ty); // anchored layers may sink, never lift off the bottom edge
         const base = l.el.classList.contains('cutout-wrap') ? 'translateX(var(--cx,-44%)) ' : '';
         l.el.style.transform = `${base}translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0)`;
       });

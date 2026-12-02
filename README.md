@@ -7,7 +7,11 @@ Unnati Khushlani's website and working tools. She's a content engineer for IT, o
 ## Structure
 
 ```
-index.html              Homepage (markup and CSS)
+index.html              Homepage: hero, proof, 3 work cards, offers, short about, 4 FAQs, form
+work.html               Full case studies + published writing
+approach.html           Services, why-me table, 7-stage method, Snapshot demo, principles
+about.html              Bio, timeline, education, extra FAQs
+assets/css/site.css     All styles (shared by every page)
 assets/
   js/site.js            Interactions: Lenis, reveals, icons, tabs, FAQ, form
   js/lenis.min.js       Lenis 1.1.13 (vendored)
@@ -37,6 +41,8 @@ The site is static. There's no build step.
 After deploying, submit `sitemap.xml` in Google Search Console.
 
 ## Editing copy
-Edit the text directly in `index.html`. Keep the FAQ answers in sync with the `FAQPage` JSON-LD in the `<head>`.
+Edit the text directly in each page. Keep FAQ answers in sync with the `FAQPage` JSON-LD in that page's `<head>` (homepage has 4, about.html has 2).
+
+**Client quotes:** the homepage proof section has a commented-out `.quotes` block. Uncomment it and add 2–3 real one-line quotes (name, role, company) as soon as clients send them. This is the biggest trust upgrade left.
 
 Website by [Beyond Branding](https://thebeyondbranding.com).

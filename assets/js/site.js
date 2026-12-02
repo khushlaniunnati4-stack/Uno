@@ -112,7 +112,7 @@
       if (y < lastY - 2 || y < 520) hdr.classList.remove('hide'); else if (hide) hdr.classList.add('hide');
       lastY = y;
       bar.style.transform = `scaleX(${Math.min(1, y / docMax)})`;
-      if (!reduce && isWide() && y < vh * 1.2) {
+      if (heroCopy && !reduce && isWide() && y < vh * 1.2) {
         heroCopy.style.transform = `translate3d(0,${(y * 0.07).toFixed(2)}px,0)`;
         heroCopy.style.opacity = Math.max(0, 1 - y / (vh * 0.95)).toFixed(3);
       }
@@ -157,8 +157,19 @@
   } else revealTargets.forEach(reveal);
   $$('.compare tbody tr').forEach((tr, i) => tr.style.setProperty('--i', i));
 
+  /* ---------- sticky mobile CTA: shows after the hero, hides at the form ---------- */
+  const mcta = $('.mcta');
+  if (mcta) {
+    const req = $('#request');
+    let atForm = false;
+    if (req && 'IntersectionObserver' in window) new IntersectionObserver(es => { atForm = es[0].isIntersecting; tick(); }, { threshold: 0.05 }).observe(req);
+    const tick = () => mcta.classList.toggle('on', scrollY > vh * 0.7 && !atForm && !nav.classList.contains('open'));
+    addEventListener('scroll', tick, { passive: true });
+    if (lenis) lenis.on('scroll', tick);
+  }
+
   /* ---------- active nav section ---------- */
-  const navLinks = $$('.nav > a:not(.btn)');
+  const navLinks = $$('.nav > a:not(.btn)').filter(a => a.getAttribute('href').startsWith('#'));
   if ('IntersectionObserver' in window) {
     const map = new Map(navLinks.map(a => [$(a.getAttribute('href')), a]).filter(([s]) => s));
     const so = new IntersectionObserver(es => es.forEach(e => {
@@ -316,7 +327,7 @@
       site: v => /^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(\/\S*)?$/i.test(v),
       email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v),
       industry: v => v.length > 1,
-      competitors: v => v.length > 1
+      competitors: () => true
     };
     const check = n => { const ok = rules[n](form[n].value.trim()); form[n].setAttribute('aria-invalid', String(!ok)); return ok; };
     Object.keys(rules).forEach(n => form[n].addEventListener('blur', () => form[n].value.trim() && check(n)));
@@ -335,7 +346,7 @@
         `Website: ${site}`,
         `Work email: ${v('email')}`,
         `Industry: ${v('industry')}`,
-        `Main competitors: ${v('competitors')}`, '',
+        v('competitors') ? `Main competitors: ${v('competitors')}` : '', '',
         v('message') ? `Context: ${v('message')}` : '', ''
       ].join('\n');
       location.href = `mailto:khushlaniunnati4@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
